@@ -6,7 +6,7 @@
   "functions": {
     "api/stripe-webhook.js": { "maxDuration": 60 }
   },
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)*.md' ':(exclude)test' ':(exclude)dev-server.js' ':(exclude).gitignore' ':(exclude).vercelignore' ':(exclude)*.log' ':(exclude)preview-*.png'",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD && exit 1; git diff --quiet HEAD^ HEAD -- . ':(exclude)*.md' ':(exclude)test' ':(exclude)dev-server.js' ':(exclude).gitignore' ':(exclude).vercelignore' ':(exclude)*.log' ':(exclude)preview-*.png'",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
