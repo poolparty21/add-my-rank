@@ -1,15 +1,14 @@
 'use strict';
 
 /**
- * Loads Vercel Web Analytics only on the public production host.
+ * Loads Vercel Web Analytics on public hosts.
  *
  * Vercel serves /_vercel/insights/script.js once Web Analytics is enabled for
- * the project. Local previews and branch deployments stay untracked.
+ * the project. Local previews stay untracked.
  */
 (function () {
   var host = location.hostname;
-  var production = host === 'add-my-rank.vercel.app' || host === 'addmyrank.com' || host === 'www.addmyrank.com';
-  if (!production) return;
+  if (!host || host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || /\.local$/i.test(host)) return;
 
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);

@@ -16,11 +16,10 @@
 <style>
   body { font-family: 'Inter', system-ui, sans-serif; }
   .mono { font-family: 'JetBrains Mono', monospace; }
-  .grid-bg { background-image: linear-gradient(rgba(99,102,241,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.07) 1px, transparent 1px); background-size: 44px 44px; }
-  .glass { background: rgba(255,255,255,0.85); backdrop-filter: blur(14px); }
-  .glow { box-shadow: 0 12px 40px rgba(79,70,229,0.14), 0 2px 10px rgba(168,85,247,0.10); }
-  .fade-in { animation: fin .4s ease both; }
-  @keyframes fin { from { opacity: 0; transform: translateY(10px);} to { opacity:1; transform:none;} }
+  .grid-bg { background: #ffffff; }
+  .glass { background: #ffffff; }
+  .glow { box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+  .fade-in { }
   details summary { list-style: none; cursor: pointer; }
   details summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(90deg); }
@@ -43,12 +42,12 @@
   }
 </style>
 </head>
-<body class="bg-[#f6f7ff] text-slate-700 antialiased min-h-screen flex flex-col" data-title-key="report.meta.title" data-desc-key="report.meta.description">
+<body class="bg-white text-slate-700 antialiased min-h-screen flex flex-col" data-title-key="report.meta.title" data-desc-key="report.meta.description">
 
 <nav class="glass border-b border-slate-200 sticky top-0 z-40">
   <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
     <a href="/de" class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-fuchsia-600 grid place-items-center font-black text-white text-lg">▲</div>
+      <div class="w-9 h-9 rounded-lg bg-indigo-600 grid place-items-center font-bold text-white text-lg">▲</div>
       <span class="font-extrabold text-lg tracking-tight text-slate-900">Add My <span class="text-indigo-600">Rank</span></span>
     </a>
           <div class="flex items-center gap-2 sm:gap-3">
@@ -63,16 +62,16 @@
 
 <!-- Loading / error states -->
 <div id="state" class="max-w-2xl mx-auto px-5 py-32 text-center">
-  <div id="loader" class="glass border border-slate-200 rounded-3xl p-10">
+  <div id="loader" class="glass border border-slate-200 rounded-2xl p-10">
     <div class="w-10 h-10 border-2 border-indigo-200 border-t-indigo-400 rounded-full animate-spin mx-auto"></div>
     <p class="mt-5 font-bold text-slate-900" data-i18n="report.loading.title">Dein Bericht wird geöffnet…</p>
     <p class="mt-1 text-sm text-slate-600" data-i18n="report.loading.sub">Signierte Ergebnisse werden geladen.</p>
   </div>
-  <div id="error" class="hidden glass border border-rose-200 rounded-3xl p-10">
+  <div id="error" class="hidden bg-white border border-rose-200 rounded-2xl p-10">
     <div class="text-4xl" aria-hidden="true">⚠️</div>
     <p class="mt-4 font-bold text-slate-900 text-lg" id="error-msg" data-i18n="report.error.invalid">Dieser Berichtslink ist ungültig.</p>
     <p class="mt-2 text-sm text-slate-600" data-i18n="report.error.hint">Berichtslinks sind signiert und manipulationssicher. Wenn dieser abgeschnitten wurde, starte einen neuen Scan.</p>
-    <a href="/de/boost" data-i18n="report.error.cta" class="inline-block mt-6 bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:opacity-90 text-white font-bold px-7 py-3.5 rounded-2xl">Neuen Scan starten — 7 $</a>
+    <a href="/de/boost" data-i18n="report.error.cta" class="inline-block mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-3.5 rounded-2xl">Neuen Scan starten — 7 $</a>
 
     <div id="recover" class="mt-8 border-t border-rose-200 pt-6 text-left">
       <p class="font-bold text-slate-900" data-i18n="report.recover.title">Bericht wiederherstellen</p>
@@ -80,7 +79,7 @@
       <div class="mt-3 grid gap-2">
         <input id="recover-email" type="email" placeholder="du@deinefirma.de" data-i18n-placeholder="boost.emailPlaceholder" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         <input id="recover-url" type="url" placeholder="yourbusiness.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        <button type="button" onclick="recoverReport()" data-i18n="report.recover.button" class="bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl">Bericht wiederherstellen</button>
+        <button type="button" onclick="recoverReport()" data-i18n="report.recover.button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl">Bericht wiederherstellen</button>
       </div>
       <p id="recover-status" class="mt-2 text-sm text-slate-600"></p>
     </div>
@@ -100,12 +99,12 @@
             <span data-i18n="report.paid">ZAHLUNG BESTÄTIGT · $</span><span id="paid-amount">7.00</span>
           </span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-black tracking-tight text-slate-900" data-i18n="report.h1">Dein Listing-Bericht.</h1>
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900" data-i18n="report.h1">Dein Listing-Bericht.</h1>
         <p class="mt-3 text-slate-600 mono text-sm break-all" id="target-url"></p>
       </div>
 
       <!-- Score card -->
-      <div class="mt-12 glass border border-slate-200 rounded-3xl overflow-hidden glow fade-in">
+      <div class="mt-12 bg-white border border-slate-200 rounded-2xl overflow-hidden glow fade-in">
         <div class="px-7 py-8 grid md:grid-cols-[auto,1fr] gap-8 items-center">
           <div class="text-center">
             <div class="relative w-40 h-40 mx-auto">
@@ -120,17 +119,17 @@
                   stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" />
               </svg>
               <div class="absolute inset-0 grid place-items-center">
-                <div class="text-5xl font-black mono bg-gradient-to-br from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent" id="score">—</div>
+                <div class="text-5xl font-bold mono text-slate-900" id="score">—</div>
               </div>
             </div>
             <div class="mt-2 text-[11px] uppercase tracking-widest text-slate-600" data-i18n="report.score">Score</div>
             <div class="mt-1 text-xs font-semibold text-slate-700" id="band">—</div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            <div><div class="text-2xl font-black text-slate-900 mono" id="grade">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.grade">Note</div></div>
-            <div><div class="text-2xl font-black text-slate-900 mono" id="checks">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.checks">Checks</div></div>
-            <div><div class="text-2xl font-black text-amber-600 mono" id="issues">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.fixable">Behebbar</div></div>
-            <div><div class="text-2xl font-black text-rose-600 mono" id="critical">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.critical">Kritisch</div></div>
+            <div><div class="text-2xl font-bold text-slate-900 mono" id="grade">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.grade">Note</div></div>
+            <div><div class="text-2xl font-bold text-slate-900 mono" id="checks">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.checks">Checks</div></div>
+            <div><div class="text-2xl font-bold text-amber-600 mono" id="issues">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.fixable">Behebbar</div></div>
+            <div><div class="text-2xl font-bold text-rose-600 mono" id="critical">—</div><div class="text-[10px] uppercase tracking-wider text-slate-600 mt-1" data-i18n="report.critical">Kritisch</div></div>
           </div>
         </div>
         <div id="bars" class="px-7 pb-8 space-y-3.5"></div>
@@ -140,7 +139,7 @@
 
   <!-- Top actions -->
   <section class="max-w-4xl mx-auto px-5 py-16">
-    <h2 class="text-2xl font-black text-slate-900" data-i18n="report.actions.title">Diese zuerst beheben</h2>
+    <h2 class="text-2xl font-bold text-slate-900" data-i18n="report.actions.title">Diese zuerst beheben</h2>
     <p class="text-slate-600 mt-1.5 text-sm" data-i18n="report.actions.sub">Nach Wirkung sortiert. Jeden Punkt kannst du heute angehen.</p>
     <div id="effort-chips" class="mt-4 flex flex-wrap gap-2"></div>
     <div id="progress-wrap" class="mt-5 hidden">
@@ -155,7 +154,7 @@
 
   <!-- Engine fleet -->
   <section class="max-w-4xl mx-auto px-5 pb-16">
-    <h2 class="text-2xl font-black text-slate-900" data-i18n="report.fleet.title">Deine Suchmaschinen</h2>
+    <h2 class="text-2xl font-bold text-slate-900" data-i18n="report.fleet.title">Deine Suchmaschinen</h2>
     <p class="text-slate-600 mt-1.5 text-sm" id="engine-intro" data-i18n="report.fleet.sub">Einreichungen für deine Seite vorgemerkt.</p>
     <div id="engines" class="mt-6 flex flex-wrap gap-2"></div>
     <div id="engine-notes" class="mt-5 space-y-2"></div>
@@ -163,19 +162,18 @@
 
   <!-- Full checks -->
   <section class="max-w-4xl mx-auto px-5 pb-16">
-    <h2 class="text-2xl font-black text-slate-900" data-i18n="report.all.title">Alle Checks</h2>
+    <h2 class="text-2xl font-bold text-slate-900" data-i18n="report.all.title">Alle Checks</h2>
     <p class="text-slate-600 mt-1.5 text-sm" data-i18n="report.all.sub">Das vollständige Crawlability-Audit, nichts verborgen.</p>
     <div id="checks-list" class="mt-6 space-y-2"></div>
   </section>
 
   <!-- Upsell -->
   <section class="no-print max-w-4xl mx-auto px-5 pb-20">
-    <div class="glass border border-fuchsia-200 rounded-3xl p-8 text-center relative overflow-hidden">
-      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-fuchsia-300/25 blur-[90px] rounded-full pointer-events-none"></div>
+    <div class="glass border border-fuchsia-200 rounded-2xl p-8 text-center relative overflow-hidden">
       <div class="relative">
-        <h2 class="text-2xl font-black text-slate-900" data-i18n="report.upsell.title">Willst du das nicht selbst machen?</h2>
+        <h2 class="text-2xl font-bold text-slate-900" data-i18n="report.upsell.title">Willst du das nicht selbst machen?</h2>
         <p class="text-slate-600 mt-2 text-sm max-w-lg mx-auto" data-i18n="report.upsell.p">Schick uns diesen Bericht und wir setzen die Fixes um — Schema, Meta-Tags, Sitemaps und Profile automatisch, Spezialisten für den Rest. Danach scannen wir erneut als Nachweis.</p>
-        <a href="/de/boost#fix" data-i18n="report.upsell.cta" class="inline-block mt-6 bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:opacity-90 text-white font-bold px-8 py-4 rounded-2xl">Fix-Paket holen</a>
+        <a id="upsell-cta" href="/de/boost#fix" data-i18n="report.upsell.cta" class="inline-block mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-4 rounded-lg">Fix-Paket holen</a>
       </div>
     </div>
   </section>
@@ -404,7 +402,7 @@
       const s = SEV[f.severity] || SEV.low;
       const actionable = f.severity !== 'pass';
       return `
-      <details class="action-card glass border border-slate-200 rounded-2xl group">
+      <details class="action-card bg-white border border-slate-200 rounded-2xl group">
         <summary class="px-5 py-4 flex items-start gap-3">
           ${trackable && actionable ? `<input type="checkbox" class="done-box no-print h-4 w-4 shrink-0 mt-1 rounded border-slate-300" data-done="${esc(f.id)}" aria-label="${esc(T('report.done.aria'))}">` : ''}
           <span class="mono text-[11px] ${s.cls} border rounded px-2 py-1 shrink-0 mt-0.5">${esc(T('sev.' + f.severity))}</span>
@@ -515,6 +513,9 @@
     event.stopPropagation();
     copyText(btn.getAttribute('data-copy') || '', btn, T('report.copied'));
   });
+
+  var upsellCta = document.getElementById('upsell-cta');
+  if (upsellCta) upsellCta.addEventListener('click', function () { track('upsell_clicked', { source: 'report-upsell' }); });
 
   async function recoverReport() {
     const status = $('recover-status');

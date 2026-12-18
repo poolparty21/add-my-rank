@@ -17,6 +17,7 @@ const ALLOWED_EVENTS = new Set([
   'checkout_failed',
   'checkout_dev_mode',
   'checkout_redirect',
+  'upsell_clicked',
   'payment_verification_started',
   'scan_completed',
   'scan_failed',
