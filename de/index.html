@@ -179,7 +179,7 @@
         <div id="stage-result" class="hidden p-6 sm:p-7">
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-              <div class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold" id="result-kicker">CONGRATULATIONS</div>
+              <div class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold" id="result-kicker">SCREENING COMPLETE</div>
               <div class="mt-1 text-lg sm:text-xl font-bold text-slate-900 leading-tight" id="result-found">We found 7 steps to optimize</div>
               <div class="mono text-[11px] text-slate-600 mt-1 truncate" id="result-site"></div>
             </div>
@@ -201,10 +201,10 @@
             </div>
             <div class="mt-1.5 text-sm font-semibold text-slate-900" data-i18n="offer.title">Dieses Ergebnis wird nicht gespeichert. Schließ die Seite und es ist weg.</div>
             <p class="mt-1 text-xs text-slate-600 leading-relaxed" data-i18n="offer.p">Jeden Tag, an dem deine Crawler-Regeln ungeprüft bleiben, antwortet ein Assistent mit der Seite eines Wettbewerbers. Zahl einmal 7 $ und wir erstellen den vollständigen Bericht mit 18 Checks, zeigen jeden Fix und melden deine Seite bei 14 Suchmaschinen an.</p>
-            <ul class="mt-2 space-y-1 text-xs text-slate-700">
-              <li data-i18n="offer.b1">Vollständiger Bericht mit 18 Checks und Fixes nach Wirkung</li>
-              <li data-i18n="offer.b2">Offizielle Anmeldung bei 14 Suchmaschinen</li>
-              <li data-i18n="offer.b3">Eine Zahlung · kein Konto · kein Abo</li>
+            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700">
+              <li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold leading-none mt-px" aria-hidden="true">✓</span><span data-i18n="offer.b1">Vollständiger Bericht mit 18 Checks und Fixes nach Wirkung</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold leading-none mt-px" aria-hidden="true">✓</span><span data-i18n="offer.b2">Offizielle Anmeldung bei 14 Suchmaschinen</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold leading-none mt-px" aria-hidden="true">✓</span><span data-i18n="offer.b3">Eine Zahlung · kein Konto · kein Abo</span></li>
             </ul>
           </div>
           <div class="mt-4 flex flex-col sm:flex-row gap-2">
@@ -633,7 +633,7 @@
     gradeEl.textContent = T('panel.grade', { g: grade });
     gradeEl.className = 'mono text-xs font-bold border rounded-lg px-2.5 py-1 ' + (GRADE_CLS[grade] || 'text-slate-700 border-slate-300');
     $('result-checks').textContent = T('panel.checks', { n: data.checks || 0, c: data.critical || 0 });
-    $('result-ms').textContent = data.ms ? '· ' + (data.ms / 1000).toFixed(1) + 's' : '';
+    $('result-ms').textContent = data.ms >= 100 ? '· ' + (data.ms / 1000).toFixed(1) + 's' : '';
 
     $('result-top').innerHTML = (data.top || []).map(function (f) {
       var cls = SEV[f.severity] || SEV.low;

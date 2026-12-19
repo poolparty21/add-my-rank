@@ -185,7 +185,7 @@
         <div id="stage-result" class="hidden p-6 sm:p-7">
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-              <div class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold" id="result-kicker">CONGRATULATIONS</div>
+              <div class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold" id="result-kicker">SCREENING COMPLETE</div>
               <div class="mt-1 text-lg sm:text-xl font-bold text-slate-900 leading-tight" id="result-found">We found 7 steps to optimize</div>
               <div class="mono text-[11px] text-slate-600 mt-1 truncate" id="result-site"></div>
             </div>
@@ -207,10 +207,10 @@
             </div>
             <div class="mt-1.5 text-sm font-semibold text-slate-900" data-i18n="offer.title">This result is not saved. Close the page and it is gone.</div>
             <p class="mt-1 text-xs text-slate-600 leading-relaxed" data-i18n="offer.p">Every day your crawler rules stay unchecked, an assistant answers with a competitor’s page. Pay $7 once and we run the full 18-check report, show every fix, and submit your site to 14 search engines.</p>
-            <ul class="mt-2 space-y-1 text-xs text-slate-700">
-              <li data-i18n="offer.b1">Full 18-check report with fixes ranked by impact</li>
-              <li data-i18n="offer.b2">Official submission to 14 search engines</li>
-              <li data-i18n="offer.b3">One payment · no account · no subscription</li>
+            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700">
+              <li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold leading-none mt-px" aria-hidden="true">✓</span><span data-i18n="offer.b1">Full 18-check report with fixes ranked by impact</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold leading-none mt-px" aria-hidden="true">✓</span><span data-i18n="offer.b2">Official submission to 14 search engines</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold leading-none mt-px" aria-hidden="true">✓</span><span data-i18n="offer.b3">One payment · no account · no subscription</span></li>
             </ul>
           </div>
           <div class="mt-4 flex flex-col sm:flex-row gap-2">
@@ -641,7 +641,7 @@
     gradeEl.textContent = T('panel.grade', { g: grade });
     gradeEl.className = 'mono text-xs font-bold border rounded-lg px-2.5 py-1 ' + (GRADE_CLS[grade] || 'text-slate-700 border-slate-300');
     $('result-checks').textContent = T('panel.checks', { n: data.checks || 0, c: data.critical || 0 });
-    $('result-ms').textContent = data.ms ? '· ' + (data.ms / 1000).toFixed(1) + 's' : '';
+    $('result-ms').textContent = data.ms >= 100 ? '· ' + (data.ms / 1000).toFixed(1) + 's' : '';
 
     $('result-top').innerHTML = (data.top || []).map(function (f) {
       var cls = SEV[f.severity] || SEV.low;
