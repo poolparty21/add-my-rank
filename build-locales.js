@@ -33,11 +33,17 @@ const PAGES = [
 ];
 
 /**
- * Engine landing pages, phase 1: the three engines every boost includes. One
- * page per engine per language, generated from engine.html. Later phases add
- * slugs here (and their copy in i18n.js) without touching the generator.
+ * Engine landing pages: one page per engine in the registry, in every
+ * language, generated from engine.html. Adding an engine to engines.js adds
+ * its pages, sitemap entries and cross-links automatically.
  */
-const ENGINE_PHASE_1 = ['google', 'bing', 'duckduckgo'];
+const ENGINE_SLUGS = engines.engines.map((engine) => engine.slug);
+
+/** Engines whose description needs its own wording (no direct submission form). */
+const ENGINE_DESC_OVERRIDES = {
+  duckduckgo: 'engine.meta.description.duckduckgo',
+  startpage: 'engine.meta.description.startpage',
+};
 
 /** The market each language most likely sells into, prefilled on /boost. */
 const LOCALE_COUNTRY = { en: 'US', de: 'DE', pl: 'PL', fr: 'FR' };
@@ -47,13 +53,13 @@ function enginePage(slug) {
     file: 'submit/' + slug + '.html',
     kind: 'submit/' + slug,
     template: 'engine.html',
-    titleKey: 'engine.meta.title',
-    descKey: 'engine.meta.description',
+    titleKey: 'engine.meta.title.' + slug,
+    descKey: ENGINE_DESC_OVERRIDES[slug] || 'engine.meta.description',
     engine: slug,
   };
 }
 
-const ENGINE_PAGES = ENGINE_PHASE_1.map(enginePage);
+const ENGINE_PAGES = ENGINE_SLUGS.map(enginePage);
 
 /** Report pages are signed, noindex token views — never in the sitemap. */
 const SITEMAP_PAGES = PAGES.filter((page) => page.kind !== 'report').concat(ENGINE_PAGES);
@@ -164,8 +170,14 @@ function attr(value) {
 }
 
 /** Compact engine label list for the landing page's cards, e.g. "Yahoo! JP · Yahoo! TW". */
-function engineLabelLine(slugs) {
-  return slugs.map((slug) => engines.bySlug(slug).short).join(' · ');
+function engineLabelLine(slugs, lang) {
+  return slugs
+    .map((slug) => {
+      const engine = engines.bySlug(slug);
+      const href = pathFor(lang || 'en', 'submit/' + slug);
+      return '<a href="' + href + '" class="hover:text-indigo-700 transition-colors">' + engine.short + '</a>';
+    })
+    .join(' · ');
 }
 
 /** One boost-form checkbox row. `data-engine` carries the canonical name. */
@@ -188,18 +200,18 @@ function engineRow(slug, accent) {
  * slugs as the API that validates the order.
  */
 const ENGINE_BLOCKS = {
-  core: () => engineLabelLine(engines.groups.core),
-  giants: () => engineLabelLine(engines.groups.giants),
-  local: () => engineLabelLine(engines.groups.local),
-  independent: () => engineLabelLine(engines.groups.independent),
-  longtail: () => engineLabelLine(engines.groups.longtail),
+  core: (lang) => engineLabelLine(engines.groups.core, lang),
+  giants: (lang) => engineLabelLine(engines.groups.giants, lang),
+  local: (lang) => engineLabelLine(engines.groups.local, lang),
+  independent: (lang) => engineLabelLine(engines.groups.independent, lang),
+  longtail: (lang) => engineLabelLine(engines.groups.longtail, lang),
   'boost-tier2': () => engines.boostTiers.tier2.map((slug) => engineRow(slug, 'indigo')).join('\n'),
   'boost-tier3': () => engines.boostTiers.tier3.map((slug) => engineRow(slug, 'fuchsia')).join('\n'),
 };
 
 /** Cross-links between the engine pages, localized, current page marked. */
 function engineLinks(lang, currentSlug) {
-  const links = ENGINE_PHASE_1.map((slug) => {
+  const links = ENGINE_SLUGS.map((slug) => {
     const engine = engines.bySlug(slug);
     const current = slug === currentSlug;
     return '<a href="' + pathFor(lang, 'submit/' + slug) + '"' + (current ? ' aria-current="page"' : '') +
@@ -228,6 +240,8 @@ function renderEnginePage(template, page, lang) {
     .replace(/__HOME__/g, pathFor(lang, 'index'))
     .replace(/__BOOST__/g, pathFor(lang, 'boost'))
     .replace(/__COUNTRY__/g, LOCALE_COUNTRY[lang])
+    .replace('data-title-key="engine.meta.title"', 'data-title-key="' + page.titleKey + '"')
+    .replace('data-desc-key="engine.meta.description"', 'data-desc-key="' + page.descKey + '"')
     .replace(/data-i18n="engine\.lede"/g, 'data-i18n="engine.lede.' + engine.slug + '"');
   html = applyHead(html, lang, page, t);
   html = html.replace(/<!-- engine-links -->[\s\S]*?<!-- \/engine-links -->/, () => engineLinks(lang, engine.slug));
@@ -237,12 +251,12 @@ function renderEnginePage(template, page, lang) {
   return html;
 }
 
-function applyEngineBlocks(html) {
+function applyEngineBlocks(html, lang) {
   let out = html;
   for (const [name, render] of Object.entries(ENGINE_BLOCKS)) {
     const block = new RegExp('<!-- engines:' + name + ' -->[\\s\\S]*?<!-- /engines:' + name + ' -->');
     out = out.replace(block, () => {
-      const inner = render();
+      const inner = render(lang);
       // Multi-line blocks (the boost rows) get their own lines; the single-line
       // label lists stay inline so the card markup does not grow whitespace.
       const gap = inner.includes('\n') ? '\n' : '';
@@ -411,14 +425,14 @@ function renderAll() {
   }
   for (const page of PAGES) {
     const template = fs.readFileSync(path.join(ROOT, page.file), 'utf8');
-    outputs.set(page.file, applyEngineBlocks(applyHead(template, 'en', page, translator('en'))));
+    outputs.set(page.file, applyEngineBlocks(applyHead(template, 'en', page, translator('en')), 'en'));
     for (const lang of LOCALES) {
       const t = translator(lang);
       let html = applyHead(template, lang, page, t);
       html = translateContent(html, t);
       html = translateAttributes(html, t);
       html = rewriteLinks(html, lang);
-      outputs.set(lang + '/' + page.file, applyEngineBlocks(html));
+      outputs.set(lang + '/' + page.file, applyEngineBlocks(html, lang));
     }
   }
   return outputs;

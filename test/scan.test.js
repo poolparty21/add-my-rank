@@ -146,37 +146,66 @@ test('the engine fleet has one identity across registry, pages and checkout', ()
     }
   }
 
-  // The landing page renders the same fleet, with the registry's short labels.
+  // The landing page renders the same fleet and links each name to its engine page.
   const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(index, /Seznam · Yahoo! JP · Yahoo! TW/);
-  assert.match(index, /Mojeek · Brave · Startpage/);
-});
-
-test('sitemap excludes signed report pages', () => {
-  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  // index + boost in four languages, plus phase-1 engine pages (3 × 4).
-  assert.equal((sitemap.match(/<url>/g) || []).length, 20);
-  assert.doesNotMatch(sitemap, /\/report/);
-  assert.match(sitemap, /https:\/\/add-my-rank-seven\.vercel\.app\/de\/submit\/bing/);
-});
-
-test('phase-1 engine pages exist per locale and lead to a prefilled boost', () => {
-  const cases = [
-    ['submit/google.html', '', 'US'],
-    ['de/submit/google.html', '/de', 'DE'],
-    ['pl/submit/duckduckgo.html', '/pl', 'PL'],
-    ['fr/submit/bing.html', '/fr', 'FR'],
-  ];
-  for (const [file, prefix, country] of cases) {
-    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    const slug = file.replace(/^(de|pl|fr)\//, '').replace(/\.html$/, '');
-    assert.ok(
-      html.includes('<link rel="canonical" href="https://add-my-rank-seven.vercel.app' + prefix + '/' + slug + '">'),
-      file + ' should carry its own canonical'
-    );
-    assert.ok(html.includes('href="' + prefix + '/boost?country=' + country + '"'), file + ' should prefill the market');
-    assert.doesNotMatch(html, /__[A-Z]+__/, file + ' still has an unfilled placeholder');
+  for (const engine of registry.engines) {
+    assert.ok(index.includes('href="/submit/' + engine.slug + '"'), 'index should link to ' + engine.slug);
   }
+  assert.match(index, />Seznam<\/a> · <a [^>]*>Yahoo! JP<\/a> · <a [^>]*>Yahoo! TW<\/a>/);
+  const deIndex = fs.readFileSync(path.join(ROOT, 'de/index.html'), 'utf8');
+  assert.ok(deIndex.includes('href="/de/submit/yandex"'), 'de index should link to its localized engine page');
+});
+
+test('sitemap lists every engine page in every locale and excludes report pages', () => {
+  const registry = require('../engines.js');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  // index + boost in four languages, plus one page per engine in four languages.
+  assert.equal((sitemap.match(/<url>/g) || []).length, (2 + registry.engines.length) * 4);
+  assert.doesNotMatch(sitemap, /\/report/);
+  for (const locale of ['', 'de/', 'pl/', 'fr/']) {
+    for (const engine of registry.engines) {
+      assert.ok(
+        sitemap.includes('<loc>https://add-my-rank-seven.vercel.app/' + locale + 'submit/' + engine.slug + '</loc>'),
+        'sitemap should list ' + locale + 'submit/' + engine.slug
+      );
+    }
+  }
+});
+
+test('every engine page exists per locale and leads to a prefilled boost', () => {
+  const registry = require('../engines.js');
+  const locales = [
+    ['', '', 'US'],
+    ['de/', '/de', 'DE'],
+    ['pl/', '/pl', 'PL'],
+    ['fr/', '/fr', 'FR'],
+  ];
+  for (const [dir, prefix, country] of locales) {
+    for (const engine of registry.engines) {
+      const file = dir + 'submit/' + engine.slug + '.html';
+      const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      assert.ok(
+        html.includes('<link rel="canonical" href="https://add-my-rank-seven.vercel.app' + prefix + '/submit/' + engine.slug + '">'),
+        file + ' should carry its own canonical'
+      );
+      assert.ok(html.includes('href="' + prefix + '/boost?country=' + country + '"'), file + ' should prefill the market');
+      assert.doesNotMatch(html, /__[A-Z]+__/, file + ' still has an unfilled placeholder');
+      assert.ok(
+        html.includes('data-title-key="engine.meta.title.' + engine.slug + '"'),
+        file + ' should carry its own title key'
+      );
+      const title = html.match(/<title>([^<]+)<\/title>/)[1];
+      assert.ok(title.includes(engine.name), file + ' title should name the engine');
+      assert.ok(!title.includes('{engine}') && !title.includes('engine.meta.title'), file + ' title should be resolved');
+      const lede = html.match(new RegExp('data-i18n="engine\\.lede\\.' + engine.slug + '">([^<]+)<'));
+      assert.ok(lede && lede[1].length > 60, file + ' should carry its own lede');
+      assert.ok(!lede[1].includes('engine.lede.'), file + ' lede should be translated');
+    }
+  }
+  // Localized pages use their own words, not the English fallback.
+  assert.match(fs.readFileSync(path.join(ROOT, 'de/submit/yandex.html'), 'utf8'), /Website bei Yandex anmelden/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'fr/submit/startpage.html'), 'utf8'), /Soumission à Startpage/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'pl/submit/brave-search.html'), 'utf8'), /Zgłoś stronę do Brave Search/);
 });
 
 test('report email carries the signed link and escapes page data', () => {

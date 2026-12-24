@@ -160,4 +160,356 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/duckduckgo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/duckduckgo"/>
   </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/yandex</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/yandex</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/yandex</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/yandex</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yandex"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yandex"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/baidu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/baidu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/baidu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/baidu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/baidu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/baidu"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/naver</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/naver</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/naver</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/naver</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/naver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/naver"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/seznam</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/seznam</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/seznam</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/seznam</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/seznam"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/seznam"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/yahoo-japan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/yahoo-japan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/yahoo-japan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/yahoo-japan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-japan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-japan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/yahoo-taiwan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/yahoo-taiwan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/yahoo-taiwan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/yahoo-taiwan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/yahoo-taiwan"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/mojeek</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/mojeek</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/mojeek</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/mojeek</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/mojeek"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/mojeek"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/brave-search</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/brave-search</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/brave-search</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/brave-search</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/brave-search"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/brave-search"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/startpage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/startpage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/startpage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/startpage</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/startpage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/startpage"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/marginalia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/marginalia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/marginalia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/marginalia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/marginalia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/marginalia"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/submit/stract</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/submit/stract</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/submit/stract</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/submit/stract</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/stract"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
+  </url>
 </urlset>
