@@ -59,7 +59,7 @@ function escapeHtml(value) {
 
 /** Absolute link to the signed report. The token travels in the fragment. */
 function reportUrlFor(token, origin) {
-  const base = String(origin || 'https://add-my-rank.vercel.app').replace(/\/+$/, '');
+  const base = String(origin || 'https://add-my-rank-seven.vercel.app').replace(/\/+$/, '');
   return base + '/report.html#t=' + encodeURIComponent(token);
 }
 

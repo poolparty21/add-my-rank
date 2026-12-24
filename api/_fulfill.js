@@ -35,7 +35,7 @@ const REPORT_TTL_SECONDS = 31 * 24 * 60 * 60;
 /** Public origin for the emailed link. SITE_ORIGIN is the deploy contract. */
 function resolveOrigin() {
   const configured = String(process.env.SITE_ORIGIN || '').trim();
-  return (configured || 'https://add-my-rank.vercel.app').replace(/\/+$/, '');
+  return (configured || 'https://add-my-rank-seven.vercel.app').replace(/\/+$/, '');
 }
 
 /** Should this order still be emailed? Pure, so the rules can be tested. */

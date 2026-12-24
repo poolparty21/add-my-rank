@@ -104,16 +104,16 @@ test('generated pages expose canonical, social, structured, and analytics metada
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
   const index = read('index.html');
-  assert.match(index, /<link rel="canonical" href="https:\/\/add-my-rank\.vercel\.app\/">/);
-  assert.match(index, /<meta property="og:image" content="https:\/\/add-my-rank\.vercel\.app\/og-image\.png">/);
+  assert.match(index, /<link rel="canonical" href="https:\/\/add-my-rank-seven\.vercel\.app\/">/);
+  assert.match(index, /<meta property="og:image" content="https:\/\/add-my-rank-seven\.vercel\.app\/og-image\.png">/);
   assert.match(index, /"@type":"Organization"/);
   assert.match(index, /\/analytics\.js/);
 
   const deBoost = read('de/boost.html');
-  assert.match(deBoost, /<link rel="canonical" href="https:\/\/add-my-rank\.vercel\.app\/de\/boost">/);
-  assert.match(deBoost, /<meta property="og:url" content="https:\/\/add-my-rank\.vercel\.app\/de\/boost">/);
+  assert.match(deBoost, /<link rel="canonical" href="https:\/\/add-my-rank-seven\.vercel\.app\/de\/boost">/);
+  assert.match(deBoost, /<meta property="og:url" content="https:\/\/add-my-rank-seven\.vercel\.app\/de\/boost">/);
   assert.match(deBoost, /"@type":"Service"/);
-  assert.match(deBoost, /"url":"https:\/\/add-my-rank\.vercel\.app\/de\/boost"/);
+  assert.match(deBoost, /"url":"https:\/\/add-my-rank-seven\.vercel\.app\/de\/boost"/);
   assert.doesNotMatch(deBoost, /Boost my rank — Add My Rank/);
 
   const report = read('report.html');
@@ -157,7 +157,7 @@ test('sitemap excludes signed report pages', () => {
   // index + boost in four languages, plus phase-1 engine pages (3 × 4).
   assert.equal((sitemap.match(/<url>/g) || []).length, 20);
   assert.doesNotMatch(sitemap, /\/report/);
-  assert.match(sitemap, /https:\/\/add-my-rank\.vercel\.app\/de\/submit\/bing/);
+  assert.match(sitemap, /https:\/\/add-my-rank-seven\.vercel\.app\/de\/submit\/bing/);
 });
 
 test('phase-1 engine pages exist per locale and lead to a prefilled boost', () => {
@@ -171,7 +171,7 @@ test('phase-1 engine pages exist per locale and lead to a prefilled boost', () =
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const slug = file.replace(/^(de|pl|fr)\//, '').replace(/\.html$/, '');
     assert.ok(
-      html.includes('<link rel="canonical" href="https://add-my-rank.vercel.app' + prefix + '/' + slug + '">'),
+      html.includes('<link rel="canonical" href="https://add-my-rank-seven.vercel.app' + prefix + '/' + slug + '">'),
       file + ' should carry its own canonical'
     );
     assert.ok(html.includes('href="' + prefix + '/boost?country=' + country + '"'), file + ' should prefill the market');
@@ -190,10 +190,10 @@ test('report email carries the signed link and escapes page data', () => {
     actions: [{ title: '<script>alert(1)</script>', fix: 'Add a sitemap.' }],
   };
 
-  const message = renderReportEmail({ report, token: 'payload.sig', origin: 'https://add-my-rank.vercel.app' });
+  const message = renderReportEmail({ report, token: 'payload.sig', origin: 'https://add-my-rank-seven.vercel.app' });
   assert.match(message.subject, /example\.com/);
   assert.match(message.subject, /grade B/);
-  assert.match(message.text, /https:\/\/add-my-rank\.vercel\.app\/report\.html#t=payload\.sig/);
+  assert.match(message.text, /https:\/\/add-my-rank-seven\.vercel\.app\/report\.html#t=payload\.sig/);
   assert.match(message.text, /works until 2026-12-24/);
   assert.match(message.html, /Open your full report/);
   assert.doesNotMatch(message.html, /<script>/);
@@ -249,7 +249,7 @@ test('deliverReportEmail emails a paid order exactly once', async () => {
       Object.assign(session.metadata, metadata);
     },
     markOrderFulfilled: async () => { fulfilled += 1; return { fulfilled: true }; },
-    origin: 'https://add-my-rank.vercel.app',
+    origin: 'https://add-my-rank-seven.vercel.app',
   };
 
   const first = await deliverReportEmail(session.id, deps);

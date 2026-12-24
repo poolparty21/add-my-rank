@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://add-my-rank.vercel.app/sitemap.xml
+Sitemap: https://add-my-rank-seven.vercel.app/sitemap.xml

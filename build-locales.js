@@ -23,7 +23,7 @@ const vm = require('node:vm');
 const engines = require('./engines.js');
 
 const ROOT = __dirname;
-const ORIGIN = 'https://add-my-rank.vercel.app';
+const ORIGIN = 'https://add-my-rank-seven.vercel.app';
 const LOCALES = ['de', 'pl', 'fr'];
 const ALL = ['en'].concat(LOCALES);
 const PAGES = [
