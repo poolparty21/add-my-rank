@@ -223,12 +223,20 @@ test('guide pages answer a query and offer a free scan in every locale', () => {
       assert.notEqual(read(dir + slug + '.html'), en, dir + slug + ' should be localized');
     }
   }
-  // The landing page links to every guide with a localized label.
+  // The landing page links to every guide with a localized label, and loads
+  // guides-copy.js before i18n.js so the browser keeps the translated heading
+  // instead of replacing it with the raw key.
   for (const slug of GUIDES) {
     assert.ok(read('index.html').includes('href="/' + slug + '"'), 'index should link to ' + slug);
     assert.ok(read('de/index.html').includes('href="/de/' + slug + '"'), 'de index should link to ' + slug);
   }
   assert.match(read('fr/index.html'), /Guides gratuits/);
+  for (const file of ['index.html', 'de/index.html', 'pl/index.html', 'fr/index.html']) {
+    const html = read(file);
+    const copyAt = html.search(/src="\/?guides-copy\.js"/);
+    const i18nAt = html.search(/src="\/?i18n\.js"/);
+    assert.ok(copyAt !== -1 && i18nAt !== -1 && copyAt < i18nAt, file + ' should load guides-copy.js before i18n.js');
+  }
 });
 
 test('every engine page exists per locale and leads to a prefilled boost', () => {
