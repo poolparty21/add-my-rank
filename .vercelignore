@@ -8,3 +8,4 @@ PLAN.md
 test/
 dev-server.js
 preview-*.png
+scripts/

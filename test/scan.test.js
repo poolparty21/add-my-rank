@@ -627,6 +627,18 @@ test('a scan reports robots.txt rules that block AI crawlers', async () => {
   }
 });
 
+test('IndexNow key file sits at the site root and matches the submit script', () => {
+  const indexnow = require('../scripts/indexnow.js');
+  const key = indexnow.KEY;
+  assert.match(key, /^[a-f0-9]{32}$/);
+  assert.equal(fs.readFileSync(path.join(ROOT, key + '.txt'), 'utf8').trim(), key);
+  assert.equal(indexnow.KEY_LOCATION, 'https://' + indexnow.HOST + '/' + key + '.txt');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const urls = indexnow.sitemapUrls(sitemap);
+  assert.equal(urls.length, 80);
+  assert.ok(urls.every((u) => u.startsWith('https://' + indexnow.HOST + '/')), 'every URL belongs to the live host');
+});
+
 test('build-locales check passes', () => {
   const result = spawnSync(process.execPath, ['build-locales.js', '--check'], {
     cwd: ROOT,
