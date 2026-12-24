@@ -205,6 +205,10 @@ test('guide pages answer a query and offer a free scan in every locale', () => {
       assert.match(html, /<meta name="robots" content="index,follow">/);
       const screeningHref = prefix ? prefix + '#screening' : '/#screening';
       assert.ok(html.includes('href="' + screeningHref + '"'), file + ' should link to the free scan');
+      assert.equal((html.match(new RegExp('data-guide="' + slug + '"', 'g')) || []).length, 3, file + ' should tag all three scan buttons');
+      for (const placement of ['nav', 'hero', 'bottom']) {
+        assert.ok(html.includes('data-placement="' + placement + '"'), file + ' missing ' + placement + ' scan button tag');
+      }
       assert.match(html, /"@type":"FAQPage"/, file + ' should expose FAQ structured data');
       assert.doesNotMatch(html, /__[A-Z]+__/, file + ' still has an unfilled placeholder');
       for (const part of ['h1', 'lede', 's1.p', 'list.i1', 'faq.a1']) {
@@ -236,6 +240,33 @@ test('guide pages answer a query and offer a free scan in every locale', () => {
     const copyAt = html.search(/src="\/?guides-copy\.js"/);
     const i18nAt = html.search(/src="\/?i18n\.js"/);
     assert.ok(copyAt !== -1 && i18nAt !== -1 && copyAt < i18nAt, file + ' should load guides-copy.js before i18n.js');
+  }
+});
+
+test('event endpoint accepts guide scan clicks with guide attribution', async () => {
+  const handler = require('../api/event.js');
+  const originalLog = console.log;
+  const logged = [];
+  console.log = (...args) => logged.push(args.join(' '));
+  try {
+    const res = await invoke(handler, {
+      body: {
+        event: 'guide_scan_click',
+        props: { guide: 'robots-txt-checker', placement: 'hero', lang: 'de', email: 'not-allowed@example.com' },
+      },
+    });
+    assert.equal(res.status, 204);
+    const entry = JSON.parse(String(logged[0]).replace(/^funnel event /, ''));
+    assert.equal(entry.event, 'guide_scan_click');
+    assert.equal(entry.props.guide, 'robots-txt-checker');
+    assert.equal(entry.props.placement, 'hero');
+    assert.equal(entry.props.lang, 'de');
+    assert.equal(entry.props.email, undefined);
+    for (const slug of GUIDES) assert.ok(slug.length <= 40, slug + ' slug is too long for event props');
+    const unknown = await invoke(handler, { body: { event: 'nope', props: {} } });
+    assert.equal(unknown.status, 400);
+  } finally {
+    console.log = originalLog;
   }
 });
 

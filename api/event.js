@@ -18,6 +18,7 @@ const ALLOWED_EVENTS = new Set([
   'checkout_dev_mode',
   'checkout_redirect',
   'upsell_clicked',
+  'guide_scan_click',
   'payment_verification_started',
   'scan_completed',
   'scan_failed',
@@ -38,6 +39,9 @@ const ALLOWED_PROPS = new Set([
   'source',
   'medium',
   'status',
+  'guide',
+  'placement',
+  'lang',
 ]);
 
 module.exports = async function handler(req, res) {
