@@ -156,11 +156,18 @@ test('the engine fleet has one identity across registry, pages and checkout', ()
   assert.ok(deIndex.includes('href="/de/submit/yandex"'), 'de index should link to its localized engine page');
 });
 
-test('sitemap lists every engine page in every locale and excludes report pages', () => {
+const GUIDES = [
+  'is-my-site-indexed',
+  'robots-txt-checker',
+  'sitemap-checker',
+  'why-is-my-site-not-showing-up-on-google',
+];
+
+test('sitemap lists every engine and guide page in every locale and excludes report pages', () => {
   const registry = require('../engines.js');
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  // index + boost in four languages, plus one page per engine in four languages.
-  assert.equal((sitemap.match(/<url>/g) || []).length, (2 + registry.engines.length) * 4);
+  // index + boost in four languages, plus one page per engine and per guide.
+  assert.equal((sitemap.match(/<url>/g) || []).length, (2 + registry.engines.length + GUIDES.length) * 4);
   assert.doesNotMatch(sitemap, /\/report/);
   for (const locale of ['', 'de/', 'pl/', 'fr/']) {
     for (const engine of registry.engines) {
@@ -169,7 +176,59 @@ test('sitemap lists every engine page in every locale and excludes report pages'
         'sitemap should list ' + locale + 'submit/' + engine.slug
       );
     }
+    for (const slug of GUIDES) {
+      assert.ok(
+        sitemap.includes('<loc>https://add-my-rank-seven.vercel.app/' + locale + slug + '</loc>'),
+        'sitemap should list ' + locale + slug
+      );
+    }
   }
+});
+
+test('guide pages answer a query and offer a free scan in every locale', () => {
+  const copy = require('../guides-copy.js');
+  const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const locales = [
+    ['', '', 'en'],
+    ['de/', '/de', 'de'],
+    ['pl/', '/pl', 'pl'],
+    ['fr/', '/fr', 'fr'],
+  ];
+  for (const [dir, prefix, lang] of locales) {
+    for (const slug of GUIDES) {
+      const file = dir + slug + '.html';
+      const html = read(file);
+      assert.ok(
+        html.includes('<link rel="canonical" href="https://add-my-rank-seven.vercel.app' + prefix + '/' + slug + '">'),
+        file + ' should carry its own canonical'
+      );
+      assert.match(html, /<meta name="robots" content="index,follow">/);
+      const screeningHref = prefix ? prefix + '#screening' : '/#screening';
+      assert.ok(html.includes('href="' + screeningHref + '"'), file + ' should link to the free scan');
+      assert.match(html, /"@type":"FAQPage"/, file + ' should expose FAQ structured data');
+      assert.doesNotMatch(html, /__[A-Z]+__/, file + ' still has an unfilled placeholder');
+      for (const part of ['h1', 'lede', 's1.p', 'list.i1', 'faq.a1']) {
+        assert.ok(html.includes('data-i18n="guide.' + slug + '.' + part + '"'), file + ' missing ' + part);
+      }
+      const h1 = html.match(new RegExp('data-i18n="guide\\.' + slug + '\\.h1">([^<]+)<'))[1];
+      assert.equal(h1, copy[lang]['guide.' + slug + '.h1'], file + ' h1 should be translated');
+      assert.ok(h1 !== copy.en['guide.' + slug + '.h1'] || lang === 'en', file + ' h1 fell back to English');
+      const title = html.match(/<title>([^<]+)<\/title>/)[1];
+      assert.equal(title, copy[lang]['guide.' + slug + '.meta.title'], file + ' title should be translated');
+    }
+  }
+  for (const slug of GUIDES) {
+    const en = read(slug + '.html');
+    for (const dir of ['de/', 'pl/', 'fr/']) {
+      assert.notEqual(read(dir + slug + '.html'), en, dir + slug + ' should be localized');
+    }
+  }
+  // The landing page links to every guide with a localized label.
+  for (const slug of GUIDES) {
+    assert.ok(read('index.html').includes('href="/' + slug + '"'), 'index should link to ' + slug);
+    assert.ok(read('de/index.html').includes('href="/de/' + slug + '"'), 'de index should link to ' + slug);
+  }
+  assert.match(read('fr/index.html'), /Guides gratuits/);
 });
 
 test('every engine page exists per locale and leads to a prefilled boost', () => {

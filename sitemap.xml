@@ -512,4 +512,132 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/submit/stract"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/submit/stract"/>
   </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/is-my-site-indexed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/is-my-site-indexed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/is-my-site-indexed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/is-my-site-indexed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/is-my-site-indexed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/is-my-site-indexed"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/robots-txt-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/robots-txt-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/robots-txt-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/robots-txt-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/robots-txt-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/robots-txt-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/sitemap-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/sitemap-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/sitemap-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/sitemap-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/sitemap-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/sitemap-checker"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/de/why-is-my-site-not-showing-up-on-google</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/pl/why-is-my-site-not-showing-up-on-google</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+  </url>
+  <url>
+    <loc>https://add-my-rank-seven.vercel.app/fr/why-is-my-site-not-showing-up-on-google</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://add-my-rank-seven.vercel.app/de/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://add-my-rank-seven.vercel.app/pl/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://add-my-rank-seven.vercel.app/fr/why-is-my-site-not-showing-up-on-google"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://add-my-rank-seven.vercel.app/why-is-my-site-not-showing-up-on-google"/>
+  </url>
 </urlset>

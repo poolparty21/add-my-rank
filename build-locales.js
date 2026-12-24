@@ -61,18 +61,44 @@ function enginePage(slug) {
 
 const ENGINE_PAGES = ENGINE_SLUGS.map(enginePage);
 
+/**
+ * Guide pages: plain-language answers to what business owners search for.
+ * Each one is written in i18n.js under guide.<slug>.* and ends with a free
+ * scan call to action.
+ */
+const GUIDES = [
+  'is-my-site-indexed',
+  'robots-txt-checker',
+  'sitemap-checker',
+  'why-is-my-site-not-showing-up-on-google',
+];
+
+function guidePage(slug) {
+  return {
+    file: slug + '.html',
+    kind: slug,
+    template: 'guide.html',
+    titleKey: 'guide.' + slug + '.meta.title',
+    descKey: 'guide.' + slug + '.meta.description',
+    guide: slug,
+  };
+}
+
+const GUIDE_PAGES = GUIDES.map(guidePage);
+
 /** Report pages are signed, noindex token views — never in the sitemap. */
-const SITEMAP_PAGES = PAGES.filter((page) => page.kind !== 'report').concat(ENGINE_PAGES);
+const SITEMAP_PAGES = PAGES.filter((page) => page.kind !== 'report').concat(ENGINE_PAGES, GUIDE_PAGES);
 
 const MODE = process.argv.includes('--check') ? 'check' : process.argv.includes('--warn') ? 'warn' : 'write';
 
 const I18N_SOURCE = fs.readFileSync(path.join(ROOT, 'i18n.js'), 'utf8');
+const GUIDE_COPY = require('./guides-copy.js');
 
 /** Run i18n.js in a stub DOM and hand back its translation function. */
 function translator(lang) {
   const noop = () => {};
   const sandbox = {
-    window: {},
+    window: { AMR_GUIDE_COPY: GUIDE_COPY },
     document: {
       readyState: 'loading', // never fires DOMContentLoaded here
       // i18n.js reads its language from <html data-locale>: the stub page has
@@ -226,6 +252,40 @@ function engineLinks(lang, currentSlug) {
   return '<div class="mt-4 flex flex-wrap gap-3">' + links.join('') + '</div>';
 }
 
+/** Links to the other guides, localized, current page left out. */
+function guideLinks(lang, currentSlug) {
+  return GUIDES.filter((slug) => slug !== currentSlug)
+    .map((slug) =>
+      '<a href="' + pathFor(lang, slug) + '" data-i18n="guide.other.' + slug + '"' +
+      ' class="inline-flex items-center px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-slate-300 transition">' + slug + '</a>'
+    )
+    .join('');
+}
+
+/** Guide cards on the landing page, localized. */
+function guideCards(lang) {
+  const t = translator(lang);
+  return GUIDES.map((slug) =>
+    '<a href="' + pathFor(lang, slug) + '"' +
+    ' class="card-hover bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-800">' + t('guide.other.' + slug) + '</a>'
+  ).join('');
+}
+
+/** One guide page in one language, filled from guide.html and i18n.js. */
+function renderGuidePage(template, page, lang) {
+  const raw = translator(lang);
+  const t = (key) => raw(key);
+  let html = template
+    .replace(/__SLUG__/g, page.guide)
+    .replace(/__HOME__/g, pathFor(lang, 'index'));
+  html = applyHead(html, lang, page, t);
+  html = html.replace(/<!-- guide-links -->[\s\S]*?<!-- \/guide-links -->/, () => guideLinks(lang, page.guide));
+  html = translateContent(html, t);
+  html = translateAttributes(html, t);
+  html = rewriteLinks(html, lang);
+  return html;
+}
+
 /**
  * One engine page in one language. Every placeholder the template needs is
  * filled here: engine identity, locale links, and the prefilled /boost CTA.
@@ -264,6 +324,8 @@ function applyEngineBlocks(html, lang) {
       return '<!-- engines:' + name + ' -->' + gap + inner + pad + '<!-- /engines:' + name + ' -->';
     });
   }
+  out = out.replace(/<!-- guide-home -->[\s\S]*?<!-- \/guide-home -->/, () =>
+    '<!-- guide-home -->' + guideCards(lang) + '<!-- /guide-home -->');
   return out;
 }
 
@@ -317,6 +379,34 @@ function structuredData(lang, page, t) {
         url: urlFor(lang, 'boost'),
         availability: 'https://schema.org/InStock',
       },
+    });
+  }
+  if (page.guide) {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': urlFor(lang, page.kind) + '#webpage',
+      url: urlFor(lang, page.kind),
+      name: t(page.titleKey),
+      description: t(page.descKey),
+      inLanguage: lang,
+      isPartOf: { '@id': ORIGIN + '/#website' },
+    });
+    const questions = [];
+    for (let n = 1; n <= 2; n += 1) {
+      const question = t('guide.' + page.guide + '.faq.q' + n);
+      const answer = t('guide.' + page.guide + '.faq.a' + n);
+      questions.push({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      });
+    }
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': urlFor(lang, page.kind) + '#faq',
+      url: urlFor(lang, page.kind),
+      inLanguage: lang,
+      mainEntity: questions,
     });
   }
   if (page.kind === 'index') {
@@ -421,6 +511,12 @@ function renderAll() {
   for (const page of ENGINE_PAGES) {
     for (const lang of ALL) {
       outputs.set((lang === 'en' ? '' : lang + '/') + page.file, renderEnginePage(engineTemplate, page, lang));
+    }
+  }
+  const guideTemplate = fs.readFileSync(path.join(ROOT, 'guide.html'), 'utf8');
+  for (const page of GUIDE_PAGES) {
+    for (const lang of ALL) {
+      outputs.set((lang === 'en' ? '' : lang + '/') + page.file, renderGuidePage(guideTemplate, page, lang));
     }
   }
   for (const page of PAGES) {

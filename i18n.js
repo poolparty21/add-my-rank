@@ -1285,6 +1285,14 @@
     },
   };
 
+  // Guide copy lives in guides-copy.js (loaded on guide pages and injected by
+  // build-locales.js). Merge it so t() finds the guide.* keys.
+  var GUIDE_COPY = (typeof window !== 'undefined' && window.AMR_GUIDE_COPY) || {};
+  Object.keys(GUIDE_COPY).forEach(function (lang) {
+    if (!DICT[lang]) return;
+    Object.keys(GUIDE_COPY[lang]).forEach(function (key) { DICT[lang][key] = GUIDE_COPY[lang][key]; });
+  });
+
   // A generated page declares its own language; the English pages are always
   // "en" and any other preference is served by navigating to the localized
   // page (see routeToLocale). So the page language is all this file needs.
