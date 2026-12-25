@@ -14,7 +14,9 @@ Pushes to `main` deploy to production automatically. Commit and push normally.
   deployment for the pushed commit, then check the live page at
   `https://add-my-rank-seven.vercel.app/`.
 - Live project: `add-my-rank` under the `lexus-projects` Vercel team
-  (`prj_CTE2y7b3miu8GeQMbpRDuV16osCR`). The old `add-my-rank.vercel.app` site returns HTTP 402.
+  (`prj_CTE2y7b3miu8GeQMbpRDuV16osCR`). The old `add-my-rank.vercel.app` domain is on the live
+  project as a 301 redirect to `add-my-rank-seven.vercel.app` (the old `moonshoot` project
+  that served it was deleted).
 - The live project has no Git link yet. Until the repo is linked to it, pushes to `main` do not
   deploy; deploy production from a clean checkout with `npm run deploy` instead.
 - `npm run deploy` (scripts/deploy.js) runs the Vercel CLI deploy, checks the live site
