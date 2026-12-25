@@ -4,8 +4,9 @@
 /**
  * Submit every URL in sitemap.xml to IndexNow (api.indexnow.org).
  *
- * The key is public by design: it is published at the site root as
- * /<key>.txt so search engines can confirm this site owns the submission.
+ * Production deploys notify IndexNow automatically: `npm run deploy` calls
+ * /api/indexnow once the new site is live. This script is the manual fallback
+ * and the way to submit a custom list:
  *
  *   node scripts/indexnow.js               # submit URLs from the local sitemap.xml
  *   node scripts/indexnow.js --file sitemap-urls.txt
@@ -16,37 +17,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { KEY, HOST, KEY_LOCATION, sitemapUrls, siteUrls, submitUrls } = require('../api/_indexnow.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const KEY = 'd0601f6a11125ca71d30a19ad4bb98a2';
-const HOST = 'add-my-rank-seven.vercel.app';
-const KEY_LOCATION = 'https://' + HOST + '/' + KEY + '.txt';
-const ENDPOINT = 'https://api.indexnow.org/indexnow';
-const BATCH_SIZE = 10000; // IndexNow limit per request
-
-function sitemapUrls(xml) {
-  return [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((m) => m[1].trim());
-}
-
-async function submit(urls) {
-  let failures = 0;
-  for (let i = 0; i < urls.length; i += BATCH_SIZE) {
-    const batch = urls.slice(i, i + BATCH_SIZE);
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host: HOST, key: KEY, keyLocation: KEY_LOCATION, urlList: batch }),
-    });
-    const ok = res.status === 200 || res.status === 202;
-    if (!ok) failures += 1;
-    console.log('IndexNow: ' + batch.length + ' URLs -> HTTP ' + res.status + (ok ? ' (accepted)' : ' (refused)'));
-    if (!ok) {
-      const text = await res.text().catch(() => '');
-      if (text) console.error(text.slice(0, 500));
-    }
-  }
-  return failures;
-}
 
 async function main() {
   const keyFile = path.join(ROOT, KEY + '.txt');
@@ -58,19 +31,23 @@ async function main() {
   const fileAt = args.indexOf('--file');
   const source = fileAt !== -1 && args[fileAt + 1] ? args[fileAt + 1] : path.join(ROOT, 'sitemap.xml');
   const raw = fs.readFileSync(path.resolve(ROOT, source), 'utf8');
-  let urls = sitemapUrls(raw);
-  if (!urls.length) urls = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-
-  urls = [...new Set(urls)].filter((u) => {
+  let urls = siteUrls(raw);
+  if (!urls.length) urls = raw.split(/\r?\n/).map((l) => l.trim()).filter((l) => {
+    if (!l) return false;
     try {
-      return new URL(u).host === HOST;
+      return new URL(l).host === HOST;
     } catch {
       return false;
     }
   });
+  urls = [...new Set(urls)];
   if (!urls.length) throw new Error('No URLs for ' + HOST + ' found in ' + source);
 
-  const failures = await submit(urls);
+  const { batches, failures } = await submitUrls(urls);
+  for (const batch of batches) {
+    console.log('IndexNow: ' + batch.count + ' URLs -> HTTP ' + batch.status + (batch.accepted ? ' (accepted)' : ' (refused)'));
+    if (!batch.accepted && batch.detail) console.error(batch.detail);
+  }
   process.exit(failures ? 1 : 0);
 }
 
@@ -81,4 +58,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { KEY, HOST, KEY_LOCATION, sitemapUrls };
+module.exports = { KEY, HOST, KEY_LOCATION, sitemapUrls, siteUrls, submitUrls };

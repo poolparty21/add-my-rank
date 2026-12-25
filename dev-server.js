@@ -84,6 +84,7 @@ const API = new Map([
   ['/api/recover', './api/recover.js'],
   ['/api/stripe-webhook', './api/stripe-webhook.js'],
   ['/api/orders', './api/orders.js'],
+  ['/api/indexnow', './api/indexnow.js'],
 ]);
 
 /** Files that exist for development only and must never be served. */

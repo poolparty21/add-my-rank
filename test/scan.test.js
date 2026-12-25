@@ -639,6 +639,78 @@ test('IndexNow key file sits at the site root and matches the submit script', ()
   assert.ok(urls.every((u) => u.startsWith('https://' + indexnow.HOST + '/')), 'every URL belongs to the live host');
 });
 
+test('notifyIndexNow submits only this host sitemap URLs with the key', async () => {
+  const { notifyIndexNow } = require('../api/indexnow.js');
+  const { KEY, HOST, KEY_LOCATION, ENDPOINT } = require('../api/_indexnow.js');
+  const calls = [];
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?><urlset>',
+    '<url><loc>https://' + HOST + '/</loc></url>',
+    '<url><loc>https://' + HOST + '/de/robots-txt-checker</loc></url>',
+    '<url><loc>https://' + HOST + '/</loc></url>',
+    '<url><loc>https://other.example/page</loc></url>',
+    '</urlset>',
+  ].join('');
+  const fetchImpl = async (url, init) => {
+    calls.push({ url: String(url), init });
+    if (String(url).includes('/sitemap.xml')) return new Response(xml, { status: 200 });
+    return new Response('', { status: 202 });
+  };
+
+  const result = await notifyIndexNow({ base: 'https://' + HOST, fetchImpl });
+  assert.equal(result.urlCount, 2);
+  assert.equal(result.failures, 0);
+  assert.equal(calls.length, 2);
+  assert.match(calls[0].url, /^https:\/\/add-my-rank-seven\.vercel\.app\/sitemap\.xml\?indexnow=\d+$/);
+  assert.equal(calls[1].url, ENDPOINT);
+  const body = JSON.parse(calls[1].init.body);
+  assert.equal(body.host, HOST);
+  assert.equal(body.key, KEY);
+  assert.equal(body.keyLocation, KEY_LOCATION);
+  assert.deepEqual(body.urlList, ['https://' + HOST + '/', 'https://' + HOST + '/de/robots-txt-checker']);
+});
+
+test('the indexnow route checks its token and cooldown', async () => {
+  const handler = require('../api/indexnow.js');
+  const saved = { token: process.env.INDEXNOW_TOKEN, origin: process.env.SITE_ORIGIN, fetch: global.fetch };
+  const calls = [];
+  try {
+    process.env.INDEXNOW_TOKEN = 'test-indexnow-token';
+    process.env.SITE_ORIGIN = 'https://add-my-rank-seven.vercel.app';
+    global.fetch = async (url, init) => {
+      calls.push({ url: String(url), init });
+      if (String(url).includes('/sitemap.xml')) {
+        return new Response('<urlset><url><loc>https://add-my-rank-seven.vercel.app/</loc></url></urlset>', { status: 200 });
+      }
+      return new Response('', { status: 202 });
+    };
+
+    const otherMethod = await invoke(handler, { method: 'PUT' });
+    assert.equal(otherMethod.status, 405);
+
+    const denied = await invoke(handler, { method: 'GET' });
+    assert.equal(denied.status, 401);
+    assert.equal(calls.length, 0, 'an unauthorised call must not reach IndexNow');
+
+    const headers = { 'x-indexnow-token': 'test-indexnow-token' };
+    const run = await invoke(handler, { method: 'GET', headers });
+    assert.equal(run.status, 200);
+    const body = JSON.parse(run.body);
+    assert.equal(body.ok, true);
+    assert.equal(body.urls, 1);
+    assert.deepEqual(body.batches, [{ count: 1, status: 202, accepted: true }]);
+
+    const again = await invoke(handler, { method: 'GET', headers });
+    assert.equal(again.status, 429, 'a second call inside the cooldown must be refused');
+  } finally {
+    if (saved.token === undefined) delete process.env.INDEXNOW_TOKEN;
+    else process.env.INDEXNOW_TOKEN = saved.token;
+    if (saved.origin === undefined) delete process.env.SITE_ORIGIN;
+    else process.env.SITE_ORIGIN = saved.origin;
+    global.fetch = saved.fetch;
+  }
+});
+
 test('build-locales check passes', () => {
   const result = spawnSync(process.execPath, ['build-locales.js', '--check'], {
     cwd: ROOT,

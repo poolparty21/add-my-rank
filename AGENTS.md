@@ -16,7 +16,14 @@ Pushes to `main` deploy to production automatically. Commit and push normally.
 - Live project: `add-my-rank` under the `lexus-projects` Vercel team
   (`prj_CTE2y7b3miu8GeQMbpRDuV16osCR`). The old `add-my-rank.vercel.app` site returns HTTP 402.
 - The live project has no Git link yet. Until the repo is linked to it, pushes to `main` do not
-  deploy; deploy production with the Vercel CLI from a clean checkout instead.
+  deploy; deploy production from a clean checkout with `npm run deploy` instead.
+- `npm run deploy` (scripts/deploy.js) runs the Vercel CLI deploy and then calls
+  `https://add-my-rank-seven.vercel.app/api/indexnow`, which submits every URL in the live
+  sitemap to IndexNow. It reads `VERCEL_TOKEN` and `INDEXNOW_TOKEN` from the environment or
+  `.env.local` (neither is committed or deployed). If the notification fails after a good
+  deploy, run `node scripts/indexnow.js` by hand.
+- `/api/indexnow` needs `x-indexnow-token` (or `?token=`) when `INDEXNOW_TOKEN` is set in
+  Vercel. It also has a 5-minute cooldown per instance.
 
 ## Checks before committing
 
