@@ -8,17 +8,19 @@
  *
  * VERCEL_TOKEN and (optionally) INDEXNOW_TOKEN come from the environment or
  * from .env.local — neither file is committed or deployed. After the CLI
- * deploy succeeds, this calls https://<host>/api/indexnow, which submits every
- * URL in the new live sitemap.xml to IndexNow (Bing and the other engines).
+ * deploy succeeds, this checks the live homepage, sitemap.xml and IndexNow
+ * key file, then calls https://<host>/api/indexnow, which submits every URL
+ * in the new live sitemap.xml to IndexNow (Bing and the other engines).
  *
- * If the notification fails, the deploy is still live: fix the cause and run
- * `node scripts/indexnow.js` by hand. Engines decide themselves what to index.
+ * If the checks or the notification fail, the deploy is still live: fix the
+ * cause, run `node scripts/indexnow.js` by hand, and check the site. Engines
+ * decide themselves what to index.
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { HOST } = require('../api/_indexnow.js');
+const { HOST, KEY } = require('../api/_indexnow.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -69,6 +71,43 @@ async function notify(site, headers) {
   throw lastError || new Error('no answer from /api/indexnow');
 }
 
+/** Fetch one live path and let `verify` reject a bad body. */
+async function probe(site, pathname, verify, fetchImpl = fetch) {
+  const res = await fetchImpl(site + pathname, { headers: { accept: '*/*' } });
+  if (res.status !== 200) throw new Error(pathname + ' answered HTTP ' + res.status);
+  if (verify) verify(await res.text());
+}
+
+/**
+ * Check that the alias serves the new deployment: the homepage, a sitemap
+ * with this host's URLs, and the IndexNow key file. The alias can lag behind
+ * the deploy, so it retries a few times before it gives up.
+ */
+async function smoke(site, fetchImpl = fetch, { attempts = 5, delayMs = 3000 } = {}) {
+  const checks = [
+    ['/', null],
+    ['/sitemap.xml', (body) => {
+      if (!/<urlset[\s>]/i.test(body) || !body.includes('https://' + HOST + '/')) {
+        throw new Error('/sitemap.xml has no URLs for ' + HOST);
+      }
+    }],
+    ['/' + KEY + '.txt', (body) => {
+      if (body.trim() !== KEY) throw new Error('/' + KEY + '.txt does not match the IndexNow key');
+    }],
+  ];
+  let lastError = null;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      for (const [pathname, verify] of checks) await probe(site, pathname, verify, fetchImpl);
+      return;
+    } catch (err) {
+      lastError = err;
+      if (attempt < attempts && delayMs > 0) await sleep(delayMs);
+    }
+  }
+  throw lastError || new Error('smoke check failed');
+}
+
 async function main() {
   loadEnvFile('.env.local');
   loadEnvFile('.env');
@@ -89,6 +128,14 @@ async function main() {
   }
 
   const site = String(process.env.SITE_ORIGIN || 'https://' + HOST).trim().replace(/\/+$/, '');
+  try {
+    await smoke(site);
+    console.log('Smoke: homepage, sitemap and IndexNow key file answered 200.');
+  } catch (err) {
+    console.error('Smoke check failed after a successful deploy: ' + err.message);
+    console.error('Check ' + site + '/ by hand. IndexNow was not notified.');
+    process.exit(1);
+  }
   const headers = {};
   if (process.env.INDEXNOW_TOKEN) headers['x-indexnow-token'] = String(process.env.INDEXNOW_TOKEN).trim();
   try {
@@ -101,7 +148,11 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { probe, smoke, notify };

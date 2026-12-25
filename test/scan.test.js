@@ -711,6 +711,29 @@ test('the indexnow route checks its token and cooldown', async () => {
   }
 });
 
+test('deploy smoke check wants the homepage, sitemap and key file', async () => {
+  const { smoke } = require('../scripts/deploy.js');
+  const { HOST, KEY } = require('../api/_indexnow.js');
+  const base = 'https://' + HOST;
+  const good = async (url) => {
+    const pathname = new URL(String(url)).pathname;
+    if (pathname === '/') return new Response('<html>ok</html>', { status: 200 });
+    if (pathname === '/sitemap.xml') return new Response('<urlset><url><loc>' + base + '/</loc></url></urlset>', { status: 200 });
+    if (pathname === '/' + KEY + '.txt') return new Response(KEY + '\n', { status: 200 });
+    return new Response('not found', { status: 404 });
+  };
+
+  await smoke(base, good, { attempts: 2, delayMs: 0 });
+
+  for (const broken of [
+    async (url) => (new URL(String(url)).pathname === '/' ? new Response('down', { status: 503 }) : good(url)),
+    async (url) => (new URL(String(url)).pathname === '/sitemap.xml' ? new Response('<urlset></urlset>', { status: 200 }) : good(url)),
+    async (url) => (new URL(String(url)).pathname === '/' + KEY + '.txt' ? new Response('wrong-key', { status: 200 }) : good(url)),
+  ]) {
+    await assert.rejects(() => smoke(base, broken, { attempts: 2, delayMs: 0 }), undefined, 'a broken live check must fail the deploy script');
+  }
+});
+
 test('build-locales check passes', () => {
   const result = spawnSync(process.execPath, ['build-locales.js', '--check'], {
     cwd: ROOT,
